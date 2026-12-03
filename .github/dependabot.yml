@@ -1,0 +1,16 @@
+# Opens a PR when a GitHub action used in .github/workflows/ releases a new version.
+# The workflows pin each action to a commit SHA; Dependabot updates the SHA and the
+# version comment together, so nothing changes until the PR is reviewed and merged.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait 7 days after a release before proposing it: a bad or hijacked
+    # release is usually caught and pulled within that window.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
