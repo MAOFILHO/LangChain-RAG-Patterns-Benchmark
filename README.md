@@ -280,7 +280,7 @@ compares this against a saved baseline and exits non-zero if any metric regresse
   Groundedness, Coherence, RAGAS scores): fails if they drop more than
   `REGRESSION_RELATIVE_DROP_THRESHOLD` (default 10%) relative to baseline.
 - **Hallucination Rate**: fails if it increases by more than
-  `REGRESSION_HALLUCINATION_INCREASE_THRESHOLD` (default 0.10, absolute).
+  `REGRESSION_HALLUCINATION_INCREASE_THRESHOLD` (default 0.15, absolute).
 
 ```bash
 python main.py                                    # writes outputs/latest_results.json
