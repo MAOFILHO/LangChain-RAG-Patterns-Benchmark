@@ -10,6 +10,9 @@ name: Continuous RAG Evaluation
 #   LANGSMITH_API_KEY     (optional, for LangSmith tracing)
 #   LANGFUSE_PUBLIC_KEY   (optional, for Langfuse tracing)
 #   LANGFUSE_SECRET_KEY   (optional, for Langfuse tracing)
+#
+# LANGFUSE_HOST is fixed below: the Langfuse project is in the US region, and the
+# code defaults to the EU region (https://cloud.langfuse.com).
 
 on:
   schedule:
@@ -24,6 +27,7 @@ jobs:
       LANGSMITH_API_KEY: ${{ secrets.LANGSMITH_API_KEY }}
       LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
       LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_HOST: https://us.cloud.langfuse.com
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
