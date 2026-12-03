@@ -123,3 +123,22 @@ if __name__ == "__main__":
     test_multimodal_securelife_setup()
     print("test_multimodal_securelife_setup: OK")
     print("\nAll smoke tests passed (no API key required).")
+
+
+def _decision(decision, fraud_signal):
+    return {"decision": decision, "fraud_signal": fraud_signal, "next_steps": "Pay out."}
+
+
+def test_fraud_signal_turns_approve_into_review():
+    result = multimodal_securelife.apply_decision_rules(_decision("APPROVE", True))
+    assert result["decision"] == "REVIEW"
+
+
+def test_fraud_signal_keeps_reject():
+    result = multimodal_securelife.apply_decision_rules(_decision("REJECT", True))
+    assert result["decision"] == "REJECT"
+
+
+def test_no_fraud_signal_keeps_approve():
+    result = multimodal_securelife.apply_decision_rules(_decision("APPROVE", False))
+    assert result["decision"] == "APPROVE"

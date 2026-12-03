@@ -230,6 +230,21 @@ def policy_lookup(vectorstore: FAISS, query: str, k: int = 2) -> list:
     return [{"clause_id": h.metadata["clause_id"], "text": h.page_content} for h in hits]
 
 
+def apply_decision_rules(decision: dict) -> dict:
+    """Enforce SYNTH_PROMPT's rule "any fraud signal -> REVIEW" in code.
+
+    The LLM sometimes flags fraud yet still returns APPROVE. A flagged claim is
+    never auto-approved; REJECT is left as is.
+    """
+    if decision["fraud_signal"] and decision["decision"] == "APPROVE":
+        return {
+            **decision,
+            "decision": "REVIEW",
+            "next_steps": "Manual review required (FR-001 fraud signal). " + decision["next_steps"],
+        }
+    return decision
+
+
 def build_graph(vectorstore: FAISS):
     """Build the 3-node vision -> policy -> synthesize LangGraph."""
     vision_llm = ChatOpenAI(model="gpt-4o", temperature=0)
@@ -285,7 +300,7 @@ def build_graph(vectorstore: FAISS):
             policy_citations="\n".join(f"- [{c['clause_id']}] {c['text'][:200]}..." for c in state["policy_citations"]),
         )
         decision = synth_chain.invoke(rendered, config=config.runnable_config())
-        return {"decision": decision.model_dump()}
+        return {"decision": apply_decision_rules(decision.model_dump())}
 
     graph = StateGraph(AgentState)
     graph.add_node("vision", vision_node)
