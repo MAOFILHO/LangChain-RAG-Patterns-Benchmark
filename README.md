@@ -39,7 +39,7 @@ Pattern 7 is a different shape of problem — a motor-insurance claims agent tha
 
 ## The Architecture
 
-<img width="909" height="449" alt="Screenshot 2026-06-10 at 9 49 29 PM" src="https://github.com/user-attachments/assets/21b53475-4432-40d6-a3aa-d30bcbb1d53c" />
+<img src="docs/screenshots/01-architecture.png" alt="SecureLife multimodal architecture" width="100%" />
 
 For each of the 3 sample damage photos (front collision, side scratch, total
 loss) against the same claim record (`CLM-2025-0001`), the pipeline runs:
@@ -51,7 +51,7 @@ loss) against the same claim record (`CLM-2025-0001`), the pipeline runs:
 3. **`synthesize_node`** — cross-checks vision + policy + claim record and returns a structured `CoverageDecision` (APPROVE/REVIEW/REJECT, confidence,
    fraud signal vs. clause `FR-001`, cited clauses, reasoning, next steps).
 
-<img width="1003" height="548" alt="Screenshot 2026-06-10 at 9 50 28 PM" src="https://github.com/user-attachments/assets/9526b5ad-f43c-4ee0-98be-88c9bbe0aca6" />
+<img src="docs/screenshots/02-langgraph-flow.png" alt="LangGraph flow: vision, policy, synthesize" width="300" />
 
 The claim record is loaded from `data/multimodal/SecureLife_claims.db` (SQLite database). 
 Sample images live in `data/multimodal/`.
@@ -81,7 +81,7 @@ Sample images live in `data/multimodal/`.
 
 ## Agent State
 
-<img width="1027" height="397" alt="Screenshot 2026-06-10 at 9 51 03 PM" src="https://github.com/user-attachments/assets/0cc1307d-7373-4576-930c-858ea364a1fc" />
+<img src="docs/screenshots/03-agent-state.png" alt="AgentState definition" width="600" />
 
 
 This pattern runs automatically as part of `python main.py` (and `--quick`),
@@ -147,7 +147,7 @@ default** (`ENABLE_RAGAS=true` in `.env.example`) and `ragas`/`datasets` are par
 stub module into the venv's `langchain_community` package so that import succeeds (the
 stub is never actually used — all LLM calls in this project go through OpenAI).
 
-<img width="1111" height="404" alt="Screenshot 2026-06-10 at 9 56 14 PM" src="https://github.com/user-attachments/assets/79745b63-e956-46b0-821f-4e1219ac13f4" />
+<img src="docs/screenshots/33-excel-ragas-metrics.png" alt="RAGAS metrics per pattern" width="100%" />
 
 
 Set `ENABLE_RAGAS=false` in `.env` to skip RAGAS metrics (fewer LLM calls, faster runs).
@@ -225,6 +225,7 @@ LangChain-RAG-Patterns-Benchmark/
 │   └── multimodal/              # SecureLife claims DB + 3 damage photos (pattern 7)
 ├── tests/test_smoke.py        # no-API-key smoke tests (pytest)
 ├── outputs/                    # generated Excel reports
+├── docs/screenshots/           # README images (kept in the repo)
 ├── requirements.txt
 ├── .env.example
 └── install.sh
@@ -305,109 +306,55 @@ Both thresholds are configurable via `.env` (`REGRESSION_RELATIVE_DROP_THRESHOLD
 
 ## Screenshots
 
-<img width="1308" height="780" alt="Screenshot 2026-06-10 at 3 46 02 PM" src="https://github.com/user-attachments/assets/9d842707-97d1-454b-bf7a-f916163a13a2" />
+<img src="docs/screenshots/10-run-faiss-similarity.png" alt="Run: FAISS similarity" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1369" height="672" alt="Screenshot 2026-06-10 at 4 04 49 PM" src="https://github.com/user-attachments/assets/d264b406-6f1c-4d44-8098-a8d9e06a43d7" />
+<img src="docs/screenshots/11-run-faiss-mmr.png" alt="Run: FAISS MMR" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1360" height="891" alt="Screenshot 2026-06-10 at 4 05 46 PM" src="https://github.com/user-attachments/assets/72b7c2e5-3a54-45e5-a2f5-d574e13fc164" />
+<img src="docs/screenshots/12-run-chroma-similarity.png" alt="Run: ChromaDB similarity" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1366" height="911" alt="Screenshot 2026-06-10 at 4 14 46 PM" src="https://github.com/user-attachments/assets/94f8ad95-0758-48e5-929f-75ba97e0941b" />
+<img src="docs/screenshots/13-run-chroma-mmr.png" alt="Run: ChromaDB MMR" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1366" height="866" alt="Screenshot 2026-06-10 at 4 18 26 PM" src="https://github.com/user-attachments/assets/5e7d1bc4-7771-4b56-9ace-4774d50889d6" />
+<img src="docs/screenshots/14-run-agentic-rag.png" alt="Run: Agentic RAG" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1374" height="457" alt="Screenshot 2026-06-10 at 4 19 07 PM" src="https://github.com/user-attachments/assets/7589e5c7-2ec4-4eec-be6f-263de257e8c6" />
+<img src="docs/screenshots/15-run-openai-file-search.png" alt="Run: OpenAI File Search" width="100%" />
+
+<img src="docs/screenshots/16-run-final-comparison.png" alt="Final comparison table" width="100%" />
+
+<img src="docs/screenshots/17-run-multimodal-securelife.png" alt="Run: multimodal SecureLife demo" width="100%" />
 
 ## Observability
 
-<img width="1684" height="574" alt="Screenshot 2026-06-10 at 3 35 29 PM" src="https://github.com/user-attachments/assets/b16e8c02-2ccd-44be-9783-6acd1d6fe570" />
+<img src="docs/screenshots/40-langfuse-home.png" alt="Langfuse dashboard" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1680" height="887" alt="Screenshot 2026-06-10 at 3 36 29 PM" src="https://github.com/user-attachments/assets/91c82067-fd83-4f70-804e-1bc4839f3c6f" />
+<img src="docs/screenshots/41-langfuse-traces.png" alt="Langfuse trace list" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1677" height="887" alt="Screenshot 2026-06-10 at 3 36 49 PM" src="https://github.com/user-attachments/assets/be08463d-1387-4adb-a300-ea85998cb716" />
+<img src="docs/screenshots/42-langfuse-langgraph-trace.png" alt="Langfuse LangGraph trace" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1119" height="891" alt="Screenshot 2026-06-10 at 3 37 02 PM" src="https://github.com/user-attachments/assets/39b93a36-8a75-4e3c-ac38-2dbbcb04f34f" />
+<img src="docs/screenshots/43-langsmith-traces.png" alt="LangSmith trace list" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1118" height="889" alt="Screenshot 2026-06-10 at 3 37 31 PM" src="https://github.com/user-attachments/assets/6f1cdf1f-c0f1-4360-844e-41df95e787d4" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1117" height="891" alt="Screenshot 2026-06-10 at 3 37 47 PM" src="https://github.com/user-attachments/assets/5069282b-ed6a-4c0e-a413-cdbbcb4f412c" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1682" height="854" alt="Screenshot 2026-06-10 at 3 38 28 PM" src="https://github.com/user-attachments/assets/e29f1d82-f45e-4e34-89a9-6b92eed34d0b" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1006" height="845" alt="Screenshot 2026-06-10 at 3 38 48 PM" src="https://github.com/user-attachments/assets/695fdbca-1b37-4bd6-bcdf-bf4b3de1abd2" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1005" height="853" alt="Screenshot 2026-06-10 at 3 39 07 PM" src="https://github.com/user-attachments/assets/e2821acf-5160-48b4-b00c-6d09df27265c" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1005" height="897" alt="Screenshot 2026-06-10 at 3 39 34 PM" src="https://github.com/user-attachments/assets/200ceee6-8e58-426e-84a8-210f30195f39" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1011" height="891" alt="Screenshot 2026-06-10 at 3 59 25 PM" src="https://github.com/user-attachments/assets/c1550e5f-933c-4f44-9983-52d422510970" />
+<img src="docs/screenshots/44-langsmith-langgraph-trace.png" alt="LangSmith LangGraph trace" width="100%" />
 
 ## GitHub Actions (CI/CD)
 
-<img width="1683" height="528" alt="Screenshot 2026-06-10 at 9 00 51 PM" src="https://github.com/user-attachments/assets/22b9d345-df88-4bc3-96a9-cbca5457b784" />
+<img src="docs/screenshots/20-github-actions-runs.png" alt="GitHub Actions workflow runs" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1683" height="825" alt="Screenshot 2026-06-10 at 9 03 07 PM" src="https://github.com/user-attachments/assets/99831778-9ab1-4030-9b42-190727b87924" />
+<img src="docs/screenshots/21-github-actions-smoke-tests.png" alt="Smoke Tests run" width="100%" />
 
 ## Outputs / Results
 
 Multi-sheet Excel report and JSON file
 
-<img width="500" height="287" alt="Screenshot 2026-06-10 at 10 46 01 PM" src="https://github.com/user-attachments/assets/4e4e9131-2154-45dd-bc4d-6c3702655cd5" />
+<img src="docs/screenshots/30-excel-summary.png" alt="Excel: Summary" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1024" height="271" alt="Screenshot 2026-06-10 at 10 46 12 PM" src="https://github.com/user-attachments/assets/defb57c6-bba6-4fd3-8aec-f1f775b1c74d" />
+<img src="docs/screenshots/31-excel-retrieval-metrics.png" alt="Excel: Retrieval Metrics" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="895" height="251" alt="Screenshot 2026-06-10 at 10 46 22 PM" src="https://github.com/user-attachments/assets/7a92d44b-eba7-47d1-a73c-1d1f99853a77" />
+<img src="docs/screenshots/32-excel-generation-metrics.png" alt="Excel: Generation Metrics" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="870" height="264" alt="Screenshot 2026-06-10 at 10 46 35 PM" src="https://github.com/user-attachments/assets/b3d4aa4e-1614-4bba-bbf3-8abe0b4321ef" />
+<img src="docs/screenshots/33-excel-ragas-metrics.png" alt="Excel: RAGAS Metrics" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="636" height="253" alt="Screenshot 2026-06-10 at 10 46 47 PM" src="https://github.com/user-attachments/assets/c5811ce7-a7cf-413c-8bf1-599171c87300" />
+<img src="docs/screenshots/34-excel-timing.png" alt="Excel: Timing" width="100%" />
 
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1061" height="312" alt="Screenshot 2026-06-10 at 10 47 01 PM" src="https://github.com/user-attachments/assets/c3f34e32-a707-43b7-9975-878c4a4dd534" />
-
-<img width="100%" height="1" alt="" src="https://github.com/user-attachments/assets/f2af28ee-a373-4488-89e5-2b84d5da9620" />
-<br><br>
-<img width="1300" height="770" alt="Screenshot 2026-06-10 at 10 47 46 PM" src="https://github.com/user-attachments/assets/341cf892-987c-4f83-9436-433a64f19a4f" />
+<img src="docs/screenshots/35-excel-per-query-generation.png" alt="Excel: Per-Query Generation" width="100%" />
 
 ## Author
 
