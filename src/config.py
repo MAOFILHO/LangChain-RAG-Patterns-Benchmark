@@ -55,9 +55,11 @@ ENABLE_RAGAS = os.environ.get("ENABLE_RAGAS", "true").lower() == "true"
 # Precision, Recall, nDCG, Answer Relevance, Groundedness, Coherence) and max
 # allowed absolute increase in "lower is better" metrics (Hallucination Rate)
 # before scripts/regression_check.py reports a regression and exits non-zero.
+# The hallucination limit is 0.15: with 10 judged samples, one answer judged
+# differently moves the rate by about 0.10 with no code change.
 REGRESSION_RELATIVE_DROP_THRESHOLD = float(os.environ.get("REGRESSION_RELATIVE_DROP_THRESHOLD", "0.10"))
 REGRESSION_HALLUCINATION_INCREASE_THRESHOLD = float(
-    os.environ.get("REGRESSION_HALLUCINATION_INCREASE_THRESHOLD", "0.10")
+    os.environ.get("REGRESSION_HALLUCINATION_INCREASE_THRESHOLD", "0.15")
 )
 BASELINE_RESULTS_PATH = os.path.join(OUTPUT_DIR, "baseline.json")
 LATEST_RESULTS_PATH = os.path.join(OUTPUT_DIR, "latest_results.json")

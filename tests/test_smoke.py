@@ -142,3 +142,21 @@ def test_fraud_signal_keeps_reject():
 def test_no_fraud_signal_keeps_approve():
     result = multimodal_securelife.apply_decision_rules(_decision("APPROVE", False))
     assert result["decision"] == "APPROVE"
+
+
+def _hallucination_failures(baseline, latest):
+    from scripts.regression_check import _check_metric_group
+
+    failures = []
+    metric = "Hallucination Rate (0-1)"
+    _check_metric_group("P", "generation_metrics", {metric: baseline}, {metric: latest}, failures)
+    return failures
+
+
+def test_hallucination_noise_from_10_samples_is_not_a_regression():
+    # CI run 47032655563: same code, ChromaDB MMR moved 0.0234 -> 0.1310 (+0.1076).
+    assert _hallucination_failures(0.0234, 0.1310) == []
+
+
+def test_large_hallucination_increase_is_a_regression():
+    assert len(_hallucination_failures(0.0234, 0.20)) == 1
